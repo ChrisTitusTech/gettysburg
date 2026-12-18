@@ -31,12 +31,20 @@ export async function runEnforcedGame(browser, origin, evidence, options) {
     for (const context of contexts) void context.close().catch(() => {});
   }, 480_000);
   const issues = [];
+  const recoveredThrottlePages = new Set();
   for (const page of Object.values(pages)) {
     const admissionDiagnostic = observeAdmissionDiagnostics(page);
     page.on("pageerror", (error) => issues.push(error.message));
     page.on("console", (message) => {
       if (isScreenshotDiagnostic(page, message) || admissionDiagnostic(message))
         return;
+      if (
+        recoveredThrottlePages.has(page) &&
+        message.type() === "error" &&
+        message.text().includes("status of 429")
+      ) {
+        return;
+      }
       if (["error", "warning"].includes(message.type()))
         issues.push(`${message.type()}: ${message.text()}`);
     });
@@ -49,18 +57,56 @@ export async function runEnforcedGame(browser, origin, evidence, options) {
   };
   let endpoint;
   let state;
+  let rateLimitResetPromise = null;
+  const waitForRateLimitReset = (resetSeconds) => {
+    if (rateLimitResetPromise === null) {
+      const delayMs = Math.min(Math.max(resetSeconds + 1, 1), 65) * 1_000;
+      rateLimitResetPromise = new Promise((resolve) =>
+        setTimeout(resolve, delayMs),
+      ).finally(() => {
+        rateLimitResetPromise = null;
+      });
+    }
+    return rateLimitResetPromise;
+  };
   const read = async (page = pages.union, suffix = "") => {
     // Use the real browser's cookie policy (including Secure loopback cookies),
     // not Playwright's separate HTTP client's cookie handling.
-    const response = await page.evaluate(async (url) => {
-      const result = await fetch(url, {
-        credentials: "same-origin",
-        signal: AbortSignal.timeout(15_000),
-      });
-      return { status: result.status, data: await result.json() };
-    }, `${endpoint}${suffix}`);
-    assert.equal(response.status, 200, "Authorized state read must succeed");
-    return response.data.state;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (rateLimitResetPromise !== null) await rateLimitResetPromise;
+      recoveredThrottlePages.add(page);
+      let response;
+      try {
+        response = await page.evaluate(async (url) => {
+          const result = await fetch(url, {
+            credentials: "same-origin",
+            signal: AbortSignal.timeout(15_000),
+          });
+          return {
+            status: result.status,
+            rateLimit: result.headers.get("ratelimit"),
+            retryAfter: result.headers.get("retry-after"),
+            data: await result.json(),
+          };
+        }, `${endpoint}${suffix}`);
+      } finally {
+        recoveredThrottlePages.delete(page);
+      }
+      const remainingMatch = response.rateLimit?.match(/\br=(\d+)/);
+      const resetSeconds =
+        Number(response.rateLimit?.match(/\bt=(\d+)/)?.[1]) ||
+        Number(response.retryAfter) ||
+        2;
+      if (response.status === 429 && attempt < 2) {
+        await waitForRateLimitReset(resetSeconds);
+        continue;
+      }
+      assert.equal(response.status, 200, "Authorized state read must succeed");
+      if (remainingMatch != null && Number(remainingMatch[1]) <= 10) {
+        await waitForRateLimitReset(resetSeconds);
+      }
+      return response.data.state;
+    }
   };
   const synchronize = async (version) => {
     for (const page of Object.values(pages))
