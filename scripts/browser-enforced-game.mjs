@@ -92,18 +92,35 @@ export async function runEnforcedGame(browser, origin, evidence, options) {
       } finally {
         recoveredThrottlePages.delete(page);
       }
-      const remainingMatch = response.rateLimit?.match(/\br=(\d+)/);
-      const resetSeconds =
-        Number(response.rateLimit?.match(/\bt=(\d+)/)?.[1]) ||
-        Number(response.retryAfter) ||
-        2;
+      const policies = (response.rateLimit ?? "")
+        .split(",")
+        .map((entry) => {
+          const remaining = entry.match(/\br=(\d+)/);
+          const reset = entry.match(/\bt=(\d+)/);
+          return remaining
+            ? {
+                remaining: Number(remaining[1]),
+                resetSeconds: reset ? Number(reset[1]) : 2,
+              }
+            : null;
+        })
+        .filter((policy) => policy !== null);
+      const lowPolicies = policies.filter((policy) => policy.remaining <= 10);
+      const lowResetSeconds =
+        lowPolicies.length > 0
+          ? Math.max(...lowPolicies.map((policy) => policy.resetSeconds))
+          : null;
+      const fallbackResetSeconds =
+        policies.length > 0
+          ? Math.max(...policies.map((policy) => policy.resetSeconds))
+          : Number(response.retryAfter) || 2;
       if (response.status === 429 && attempt < 2) {
-        await waitForRateLimitReset(resetSeconds);
+        await waitForRateLimitReset(lowResetSeconds ?? fallbackResetSeconds);
         continue;
       }
       assert.equal(response.status, 200, "Authorized state read must succeed");
-      if (remainingMatch != null && Number(remainingMatch[1]) <= 10) {
-        await waitForRateLimitReset(resetSeconds);
+      if (lowResetSeconds !== null) {
+        await waitForRateLimitReset(lowResetSeconds);
       }
       return response.data.state;
     }
