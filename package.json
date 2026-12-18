@@ -24,7 +24,7 @@
     "@axe-core/playwright": "4.14.0",
     "@colyseus/sdk": "0.18.5",
     "@eslint/js": "10.0.1",
-    "@playwright/test": "1.65.0",
+    "@playwright/test": "1.66.1",
     "@types/node": "26.6.6",
     "concurrently": "10.0.7",
     "eslint": "10.14.0",

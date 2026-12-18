@@ -20,7 +20,7 @@ importers:
     devDependencies:
       "@axe-core/playwright":
         specifier: 4.14.0
-        version: 4.14.0(playwright-core@1.65.0)
+        version: 4.14.0(playwright-core@1.66.1)
       "@colyseus/sdk":
         specifier: 0.18.5
         version: 0.18.5(patch_hash=ff1af09cf63011c6af81d8b8efe14d954bac342e6099344a9165966d217c8037)(@colyseus/core@0.18.18)(typescript@6.0.3)(zod@4.4.3)
@@ -28,8 +28,8 @@ importers:
         specifier: 10.0.1
         version: 10.0.1(eslint@10.14.0(supports-color@10.2.2))
       "@playwright/test":
-        specifier: 1.65.0
-        version: 1.65.0
+        specifier: 1.66.1
+        version: 1.66.1
       "@types/node":
         specifier: 26.6.6
         version: 26.6.6
@@ -858,10 +858,10 @@ packages:
         integrity: sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==,
       }
 
-  "@playwright/test@1.65.0":
+  "@playwright/test@1.66.1":
     resolution:
       {
-        integrity: sha512-iGURLGuKDLakSEl7Pgfv8h7f+XLT+V861Wfhz0zlEl5nyFuKUopdkFBPKqTllTUp06aOwPuH8iuUEb3yp3MpbQ==,
+        integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==,
       }
     engines: { node: ">=20" }
     hasBin: true
@@ -1144,12 +1144,6 @@ packages:
     resolution:
       {
         integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==,
-      }
-
-  "@types/node@26.6.2":
-    resolution:
-      {
-        integrity: sha512-X1P21scMv4zGKLYqjdGjaKa7COa0RKVYYZZN/NfvLQ1JegxFhdhpZG/Lyn8AXx6CDUavKAd11v6BvfpkDByK8g==,
       }
 
   "@types/node@26.6.6":
@@ -2445,14 +2439,6 @@ packages:
         integrity: sha512-p/pBCVO63CsvvpkomUnNNag6+n38rULuDA6HHe70o2gtC8ODI52foF/4ko2qQcp6OiErJXTmrZeXmsGGHsIQNQ==,
       }
 
-  nanoid@3.3.18:
-    resolution:
-      {
-        integrity: sha512-DTg4MJbGMWkfi6VZFdNt2/caMbQy4Ou+Op/hJQvGEWcnVfoA1QA+xzRKAzw9jD6+GVOOeYr/mIcuDSdug6F6+w==,
-      }
-    engines: { node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1 }
-    hasBin: true
-
   nanoid@3.3.20:
     resolution:
       {
@@ -2639,18 +2625,18 @@ packages:
       }
     engines: { node: ">=12" }
 
-  playwright-core@1.65.0:
+  playwright-core@1.66.1:
     resolution:
       {
-        integrity: sha512-vNSKgH6YqtN7cdT/L334zo0a+YwkrpicyrHJlWWPIm/Q+Nn2SWInil01oT0mbu96U4GgoRtCYQD9CzJQgju+lA==,
+        integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==,
       }
     engines: { node: ">=20" }
     hasBin: true
 
-  playwright@1.65.0:
+  playwright@1.66.1:
     resolution:
       {
-        integrity: sha512-F3AMWcR44qMBt4kq+6Kb6mX7bjGXshktKFOPULd7reED6ZJWevjbNRqysP7q+AATE9kdPEZBibex1BYsvpVoeA==,
+        integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==,
       }
     engines: { node: ">=20" }
     hasBin: true
@@ -3385,10 +3371,10 @@ snapshots:
       is-potential-custom-element-name: 1.0.1
       lru-cache: 11.5.3
 
-  "@axe-core/playwright@4.14.0(playwright-core@1.65.0)":
+  "@axe-core/playwright@4.14.0(playwright-core@1.66.1)":
     dependencies:
       axe-core: 4.14.1
-      playwright-core: 1.65.0
+      playwright-core: 1.66.1
 
   "@babel/code-frame@7.29.7":
     dependencies:
@@ -3441,7 +3427,7 @@ snapshots:
       "@standard-schema/spec": 1.1.0
       debug: 4.4.3(supports-color@10.2.2)
       msgpackr: 2.1.0
-      nanoid: 3.3.18
+      nanoid: 3.3.20
     optionalDependencies:
       "@colyseus/ws-transport": 0.18.4(@colyseus/core@0.18.18)(express@5.2.1(supports-color@10.2.2))
       express: 5.2.1(supports-color@10.2.2)
@@ -3703,9 +3689,9 @@ snapshots:
 
   "@oxc-project/types@0.156.0": {}
 
-  "@playwright/test@1.65.0":
+  "@playwright/test@1.66.1":
     dependencies:
-      playwright: 1.65.0
+      playwright: 1.66.1
 
   "@rolldown/binding-android-arm-eabi@1.2.19":
     optional: true
@@ -3844,10 +3830,6 @@ snapshots:
 
   "@types/json-schema@7.0.15": {}
 
-  "@types/node@26.6.2":
-    dependencies:
-      undici-types: 8.9.0
-
   "@types/node@26.6.6":
     dependencies:
       undici-types: 8.9.0
@@ -3885,7 +3867,7 @@ snapshots:
 
   "@types/ws@8.18.1":
     dependencies:
-      "@types/node": 26.6.2
+      "@types/node": 26.6.6
 
   "@typescript-eslint/eslint-plugin@8.72.2(@typescript-eslint/parser@8.72.2(eslint@10.14.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.14.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)":
     dependencies:
@@ -4638,8 +4620,6 @@ snapshots:
     optionalDependencies:
       msgpackr-extract: 3.0.4
 
-  nanoid@3.3.18: {}
-
   nanoid@3.3.20: {}
 
   natural-compare@1.4.0: {}
@@ -4733,11 +4713,11 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  playwright-core@1.65.0: {}
+  playwright-core@1.66.1: {}
 
-  playwright@1.65.0:
+  playwright@1.66.1:
     dependencies:
-      playwright-core: 1.65.0
+      playwright-core: 1.66.1
 
   postcss@8.5.35:
     dependencies:
