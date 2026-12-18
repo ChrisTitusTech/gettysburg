@@ -1150,6 +1150,15 @@ export function Board({
                 state.ruleset_version,
               );
               const factor = unitFactor(currentCombat, unit.movement);
+              const orgMark = organizationMark(unit.organization);
+              const visibleFace = [
+                unit.label,
+                String(unit.entry_turn ?? 1),
+                orgMark,
+                factor,
+              ]
+                .filter((part) => part.length > 0)
+                .join(" ");
               const details =
                 currentCombat === null
                   ? `${unit.kind}, movement ${unit.movement}`
@@ -1157,7 +1166,7 @@ export function Board({
               return (
                 <g
                   key={unit.id}
-                  aria-label={`${unit.label}, ${unit.location}${readOnly || unit.side === seat ? ", selectable" : ""}, ${details}, ${unit.organization}${unit.strength === "reduced" ? ", reduced strength" : ""}`}
+                  aria-label={`${unit.label}, ${unit.location}${readOnly || unit.side === seat ? ", selectable" : ""}, ${details}, ${unit.organization}${unit.strength === "reduced" ? ", reduced strength" : ""}, ${visibleFace}`}
                   aria-pressed={selected}
                   className={`counter counter-${unit.side}${retreatRequired ? " retreat-required" : ""}${advanceEligible ? " advance-eligible" : ""}${selected ? " selected" : ""}${draggedPath === null ? "" : " dragging"}`}
                   data-combat={currentCombat ?? ""}
@@ -1193,10 +1202,10 @@ export function Board({
                   )}
                   <text className="counter-name" x="0" y="-17">
                     {unit.label}
-                  </text>
+                  </text>{" "}
                   <text className="counter-turn" x="21" y="-7">
                     {unit.entry_turn ?? 1}
-                  </text>
+                  </text>{" "}
                   <image
                     aria-hidden="true"
                     className={`counter-artwork counter-kind-${unit.kind}`}
@@ -1214,8 +1223,8 @@ export function Board({
                     y="-14"
                   />
                   <text className="counter-org" x="-19" y="20">
-                    {organizationMark(unit.organization)}
-                  </text>
+                    {orgMark}
+                  </text>{" "}
                   <text className="counter-factor" x="13" y="20">
                     {factor}
                   </text>
