@@ -1136,7 +1136,7 @@ commit only once.
 - Secrets live outside Git in rootless service environment files with mode 0600.
 - Dependencies, container images, and migrations are reviewed before production
   deployment.
-- The application uses matching digest-pinned Node 24 Alpine build/runtime
+- The application uses matching digest-pinned Node 26 Alpine build/runtime
   stages, minimum fixed OpenSSL package versions, and no runtime Node package
   managers. Alpine security packages come from its moving stable repository;
   rebuilds are not bit-for-bit reproducible and need a fresh image scan.
@@ -1147,7 +1147,7 @@ commit only once.
   headers by a total deadline no longer than its durable lease. Provider bodies,
   subscription endpoints/keys, and VAPID secrets are never logged. Standard
   encryption uses [web-push request generation](https://github.com/web-push-libs/web-push#generaterequestdetailspushsubscription-payload-options);
-  [Node HTTPS](https://nodejs.org/docs/latest-v24.x/api/https.html) owns the
+  [Node HTTPS](https://nodejs.org/docs/latest-v26.x/api/https.html) owns the
   constrained network request rather than the library's socket-only timeout.
 
 The supplied scans may contain copyrighted Avalon Hill material. They remain
