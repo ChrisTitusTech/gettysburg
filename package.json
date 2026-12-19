@@ -21,17 +21,17 @@
     "typecheck": "pnpm -r typecheck"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@colyseus/sdk": "0.18.5",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
-    "@types/node": "26.6.6",
-    "concurrently": "10.0.7",
-    "eslint": "10.14.0",
-    "globals": "17.14.0",
-    "prettier": "3.10.0",
+    "@types/node": "26.6.12",
+    "concurrently": "10.1.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.72.2",
-    "vitest": "5.1.0"
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
   }
 }
